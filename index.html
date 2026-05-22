@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI活用 LP・HP制作実績 | Kairos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0A;
+    --dark: #141414;
+    --dark-mid: #1E1E1E;
+    --dark-light: #2A2A2A;
+    --white: #FFFFFF;
+    --off-white: #F5F5F3;
+    --gray: #888888;
+    --gray-light: #CCCCCC;
+    --border: #2A2A2A;
+    --accent: #E8E8E8;
+    --green: #00D084;
+    --blue: #4A90E2;
+    --text: #1A1A1A;
+    --text-mid: #555;
+    --text-light: #888;
+    --bg: #FAFAFA;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Noto Sans JP',sans-serif; background:var(--bg); color:var(--text); line-height:1.85; font-size:15px; }
+
+  /* NAV */
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(10,10,10,0.96); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 40px; height:60px; }
+  .nav-logo { display:flex; align-items:center; gap:10px; }
+  .nav-mark { width:28px; height:28px; border:1px solid rgba(255,255,255,0.3); border-radius:4px; display:flex; align-items:center; justify-content:center; color:white; font-size:12px; font-weight:700; }
+  .nav-text { font-size:12px; color:rgba(255,255,255,0.5); letter-spacing:0.1em; }
+  .nav-badge { font-size:11px; color:var(--green); border:1px solid var(--green); padding:4px 14px; border-radius:2px; letter-spacing:0.08em; }
+
+  /* HERO */
+  .hero { background:var(--black); padding:110px 40px 80px; border-bottom:1px solid var(--border); }
+  .hero-inner { max-width:1060px; margin:0 auto; }
+  .hero-label { font-size:11px; letter-spacing:0.3em; color:var(--green); text-transform:uppercase; margin-bottom:24px; display:flex; align-items:center; gap:10px; }
+  .hero-label::before { content:''; width:20px; height:1px; background:var(--green); }
+  .hero-title { font-family:'Noto Serif JP',serif; font-size:clamp(28px,5vw,56px); font-weight:400; line-height:1.3; color:white; margin-bottom:24px; }
+  .hero-title span { color:var(--green); }
+  .hero-sub { font-size:15px; color:rgba(255,255,255,0.5); line-height:2.1; max-width:520px; margin-bottom:48px; }
+  .hero-stats { display:flex; gap:48px; flex-wrap:wrap; }
+  .hero-stat-num { font-size:36px; font-weight:700; color:white; line-height:1; }
+  .hero-stat-label { font-size:11px; color:rgba(255,255,255,0.4); letter-spacing:0.1em; margin-top:6px; }
+
+  /* SECTION */
+  section { padding:80px 0; }
+  .container { max-width:1060px; margin:0 auto; padding:0 40px; }
+  .sec-label { font-size:10px; letter-spacing:0.3em; color:var(--text-light); text-transform:uppercase; margin-bottom:12px; display:flex; align-items:center; gap:10px; }
+  .sec-label::before { content:''; width:16px; height:1px; background:var(--text-light); }
+  .sec-title { font-family:'Noto Serif JP',serif; font-size:clamp(22px,3vw,32px); font-weight:400; color:var(--text); margin-bottom:16px; line-height:1.5; }
+  .sec-desc { font-size:14px; color:var(--text-mid); line-height:2.1; max-width:600px; }
+
+  /* WORKS GRID */
+  .works-section { background:white; border-top:1px solid #E8E8E8; }
+  .works-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:48px; }
+  .work-card { border:1px solid #E8E8E8; border-radius:8px; overflow:hidden; transition:transform 0.2s, box-shadow 0.2s; text-decoration:none; color:inherit; display:block; }
+  .work-card:hover { transform:translateY(-6px); box-shadow:0 16px 48px rgba(0,0,0,0.1); }
+  .work-thumb { height:200px; display:flex; align-items:center; justify-content:center; font-size:56px; position:relative; overflow:hidden; }
+  .work-thumb-overlay { position:absolute; inset:0; background:linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.4)); }
+  .work-tag { position:absolute; top:14px; left:14px; background:rgba(0,0,0,0.7); color:white; font-size:10px; padding:4px 10px; border-radius:2px; letter-spacing:0.08em; }
+  .work-info { padding:20px; }
+  .work-title { font-size:14px; font-weight:700; color:var(--text); margin-bottom:4px; }
+  .work-desc { font-size:12px; color:var(--text-light); line-height:1.8; margin-bottom:12px; }
+  .work-url { font-size:10px; color:var(--blue); word-break:break-all; }
+  .work-tags { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  .work-tag-item { font-size:10px; background:#F0F0F0; color:var(--text-mid); padding:3px 8px; border-radius:2px; }
+
+  /* CONCEPT */
+  .concept-section { background:var(--bg); border-top:1px solid #E8E8E8; }
+  .concept-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:48px; align-items:start; }
+  .flow-list { list-style:none; }
+  .flow-item { display:flex; gap:20px; padding:20px 0; border-bottom:1px solid #E8E8E8; align-items:flex-start; }
+  .flow-item:last-child { border-bottom:none; }
+  .flow-num { width:36px; height:36px; border:1px solid var(--text-light); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:var(--text-mid); flex-shrink:0; font-family:'Noto Serif JP',serif; }
+  .flow-title { font-size:14px; font-weight:700; color:var(--text); margin-bottom:4px; }
+  .flow-body { font-size:13px; color:var(--text-mid); line-height:2; }
+  .flow-badge { display:inline-block; margin-top:6px; font-size:10px; background:#F0F0F0; color:var(--text-mid); padding:3px 10px; border-radius:2px; }
+
+  .ai-card { background:var(--black); border-radius:8px; padding:32px; }
+  .ai-card-label { font-size:10px; letter-spacing:0.25em; color:var(--green); margin-bottom:16px; }
+  .ai-card-title { font-family:'Noto Serif JP',serif; font-size:20px; color:white; margin-bottom:16px; line-height:1.6; }
+  .ai-tool-list { list-style:none; }
+  .ai-tool-item { display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.06); font-size:13px; color:rgba(255,255,255,0.7); }
+  .ai-tool-item:last-child { border-bottom:none; }
+  .ai-tool-dot { width:6px; height:6px; border-radius:50%; background:var(--green); flex-shrink:0; }
+  .ai-tool-name { color:rgba(255,255,255,0.9); font-weight:500; }
+
+  /* ESTIMATE */
+  .estimate-section { background:white; border-top:1px solid #E8E8E8; }
+  .estimate-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:48px; align-items:start; }
+  .scope-list { list-style:none; }
+  .scope-item { display:flex; align-items:center; gap:10px; padding:12px 0; border-bottom:1px solid #E8E8E8; font-size:13px; color:var(--text-mid); }
+  .scope-item::before { content:'—'; color:var(--text-light); font-size:12px; flex-shrink:0; }
+  .price-table-wrap { background:var(--bg); border:1px solid #E8E8E8; border-radius:8px; overflow:hidden; }
+  .price-table-header { background:var(--black); color:white; padding:20px 24px; }
+  .price-table-header-label { font-size:11px; letter-spacing:0.15em; opacity:0.6; margin-bottom:4px; }
+  .price-table-header-range { font-size:14px; font-weight:700; }
+  .price-table-body { padding:0; }
+  .price-table-row { display:flex; justify-content:space-between; padding:14px 24px; border-bottom:1px solid #E8E8E8; font-size:13px; }
+  .price-table-row:last-child { border-bottom:none; }
+  .price-table-label { color:var(--text-mid); }
+  .price-table-val { color:var(--text); font-weight:500; }
+  .price-note { font-size:11px; color:var(--text-light); line-height:2; margin-top:16px; }
+
+  /* CTA */
+  .cta-section { background:var(--black); padding:100px 40px; text-align:center; }
+  .cta-label { font-size:11px; letter-spacing:0.3em; color:var(--green); margin-bottom:20px; }
+  .cta-title { font-family:'Noto Serif JP',serif; font-size:clamp(22px,3vw,36px); color:white; font-weight:400; line-height:1.7; margin-bottom:16px; }
+  .cta-desc { font-size:14px; color:rgba(255,255,255,0.5); line-height:2.1; max-width:480px; margin:0 auto 40px; }
+  .cta-btns { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .btn-white { background:white; color:var(--black); padding:16px 40px; border-radius:4px; font-size:14px; font-weight:700; text-decoration:none; transition:opacity 0.2s; }
+  .btn-white:hover { opacity:0.9; }
+  .btn-outline { border:1px solid rgba(255,255,255,0.3); color:rgba(255,255,255,0.7); padding:14px 32px; border-radius:4px; font-size:14px; text-decoration:none; transition:all 0.2s; }
+  .btn-outline:hover { background:rgba(255,255,255,0.05); }
+
+  footer { background:#050505; padding:28px; text-align:center; }
+  footer p { font-size:11px; color:rgba(255,255,255,0.2); line-height:2; }
+
+  @media(max-width:768px){
+    nav { padding:0 20px; }
+    .works-grid { grid-template-columns:1fr; }
+    .concept-grid,.estimate-grid { grid-template-columns:1fr; }
+    .hero-stats { gap:28px; }
+    .container { padding:0 20px; }
+    section { padding:60px 0; }
+  }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+  .hero-inner>*{animation:fadeUp 0.7s ease both;}
+  .hero-inner>*:nth-child(1){animation-delay:0.05s;}
+  .hero-inner>*:nth-child(2){animation-delay:0.18s;}
+  .hero-inner>*:nth-child(3){animation-delay:0.32s;}
+  .hero-inner>*:nth-child(4){animation-delay:0.46s;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-mark">K</div>
+    <span class="nav-text">Kairos — AI活用LP・HP制作実績</span>
+  </div>
+  <div class="nav-badge">KWORKS237様専用</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">Portfolio — Kairos Web Production</div>
+    <h1 class="hero-title">
+      AIを活用して、<br>
+      <span>速く・美しく・</span><br>
+      伝わるページを。
+    </h1>
+    <p class="hero-sub">Claude Code・ChatGPTを活用したスピード重視の制作スタイルで、LP・HP・サービスページを中心に対応しています。単にAIで生成するだけでなく、構成設計・余白・導線まで含めて実運用を意識した形でご提案します。</p>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">3〜7</div>
+        <div class="hero-stat-label">DAYS / 制作目安</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">AI</div>
+        <div class="hero-stat-label">POWERED / 全制作物</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">LP/HP</div>
+        <div class="hero-stat-label">SERVICE / 対応範囲</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WORKS -->
+<section class="works-section" id="works">
+  <div class="container">
+    <div class="sec-label">Works</div>
+    <h2 class="sec-title">AI活用制作実績</h2>
+    <p class="sec-desc">Claude Code・ChatGPTを活用して制作した実績です。全てAIを活用しながら構成・デザイン・コーディングまで一貫して対応しています。</p>
+
+    <div class="works-grid">
+
+      <a href="https://kairos-epsilon.github.io/kairos-portfolio/" target="_blank" class="work-card">
+        <div class="work-thumb" style="background:linear-gradient(135deg,#1A1A2E,#2D2D5A);">
+          🏢
+          <div class="work-thumb-overlay"></div>
+          <div class="work-tag">PORTFOLIO</div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">Kairos ポートフォリオサイト</div>
+          <div class="work-desc">LP・コーポレート系の制作実績まとめ。シンプル・清潔感・導線設計を意識した構成。</div>
+          <div class="work-url">kairos-epsilon.github.io/kairos-portfolio/</div>
+          <div class="work-tags"><span class="work-tag-item">HTML/CSS</span><span class="work-tag-item">Claude Code</span><span class="work-tag-item">LP</span></div>
+        </div>
+      </a>
+
+      <a href="https://writeful.academy/" target="_blank" class="work-card">
+        <div class="work-thumb" style="background:linear-gradient(135deg,#0D2137,#1A4A6A);">
+          🎓
+          <div class="work-thumb-overlay"></div>
+          <div class="work-tag">HP</div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">Writeful Academy HP</div>
+          <div class="work-desc">サービス紹介HP。余白・フォント・情報整理にこだわったシンプルな設計。</div>
+          <div class="work-url">writeful.academy/</div>
+          <div class="work-tags"><span class="work-tag-item">WordPress</span><span class="work-tag-item">レスポンシブ</span><span class="work-tag-item">HP</span></div>
+        </div>
+      </a>
+
+      <a href="https://shibue-shoten.github.io/shibue320/" target="_blank" class="work-card">
+        <div class="work-thumb" style="background:linear-gradient(135deg,#1A2A1A,#2A4A2A);">
+          🏪
+          <div class="work-thumb-overlay"></div>
+          <div class="work-tag">CORPORATE</div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">柴上商店 コーポレートHP</div>
+          <div class="work-desc">地域密着型事業者のコーポレートサイト。信頼感・温かみのあるデザイン。</div>
+          <div class="work-url">shibue-shoten.github.io/shibue320/</div>
+          <div class="work-tags"><span class="work-tag-item">HTML/CSS</span><span class="work-tag-item">コーポレート</span></div>
+        </div>
+      </a>
+
+      <a href="https://kairos-epsilon.github.io/hakone-onsen-lp-proposal/" target="_blank" class="work-card">
+        <div class="work-thumb" style="background:linear-gradient(135deg,#2A1A0A,#4A3010);">
+          ♨️
+          <div class="work-thumb-overlay"></div>
+          <div class="work-tag">LP</div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">温泉旅館 LP</div>
+          <div class="work-desc">宿泊施設向けLP。和モダンなトーンで「泊まりたい」を引き出す構成設計。</div>
+          <div class="work-url">kairos-epsilon.github.io/hakone-onsen-lp-proposal/</div>
+          <div class="work-tags"><span class="work-tag-item">LP</span><span class="work-tag-item">Claude Code</span><span class="work-tag-item">宿泊</span></div>
+        </div>
+      </a>
+
+      <a href="https://kairos-epsilon.github.io/beauty-lp/" target="_blank" class="work-card">
+        <div class="work-thumb" style="background:linear-gradient(135deg,#2A0A1A,#4A1A30);">
+          💅
+          <div class="work-thumb-overlay"></div>
+          <div class="work-tag">LP</div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">美容サロン LP</div>
+          <div class="work-desc">美容院・サロン向けLP。高級感・清潔感・予約導線を意識したデザイン。</div>
+          <div class="work-url">kairos-epsilon.github.io/beauty-lp/</div>
+          <div class="work-tags"><span class="work-tag-item">LP</span><span class="work-tag-item">美容</span><span class="work-tag-item">予約導線</span></div>
+        </div>
+      </a>
+
+      <a href="https://kairos-epsilon.github.io/recruit-driver-lp/" target="_blank" class="work-card">
+        <div class="work-thumb" style="background:linear-gradient(135deg,#0A1A2A,#1A3A5A);">
+          🚛
+          <div class="work-thumb-overlay"></div>
+          <div class="work-tag">採用LP</div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">ドライバー採用 LP</div>
+          <div class="work-desc">運送業の採用LP。「働きやすさ」と「信頼感」を前面に出した採用特化設計。</div>
+          <div class="work-url">kairos-epsilon.github.io/recruit-driver-lp/</div>
+          <div class="work-tags"><span class="work-tag-item">採用LP</span><span class="work-tag-item">物流</span><span class="work-tag-item">Claude Code</span></div>
+        </div>
+      </a>
+
+      <a href="https://kairos-epsilon.github.io/cafe-lp/" target="_blank" class="work-card">
+        <div class="work-thumb" style="background:linear-gradient(135deg,#1A0A00,#3A2010);">
+          ☕
+          <div class="work-thumb-overlay"></div>
+          <div class="work-tag">LP</div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">カフェ LP</div>
+          <div class="work-desc">カフェ・飲食店向けLP。温かみ・食欲をそそる配色と写真映えする構成。</div>
+          <div class="work-url">kairos-epsilon.github.io/cafe-lp/</div>
+          <div class="work-tags"><span class="work-tag-item">LP</span><span class="work-tag-item">飲食</span><span class="work-tag-item">Claude Code</span></div>
+        </div>
+      </a>
+
+      <a href="https://principal-booking-886q.vercel.app" target="_blank" class="work-card">
+        <div class="work-thumb" style="background:linear-gradient(135deg,#0A0A1A,#1A1A3A);">
+          📅
+          <div class="work-thumb-overlay"></div>
+          <div class="work-tag">Webアプリ</div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">予約管理Webアプリ</div>
+          <div class="work-desc">ネイルサロン向け予約管理システム。Next.js+Supabase構成。LP以外の開発実績。</div>
+          <div class="work-url">principal-booking-886q.vercel.app</div>
+          <div class="work-tags"><span class="work-tag-item">Next.js</span><span class="work-tag-item">Supabase</span><span class="work-tag-item">Webアプリ</span></div>
+        </div>
+      </a>
+
+      <a href="https://kairos-epsilon.github.io/kairos-portfolio/" target="_blank" class="work-card" style="background:#F5F5F3;border:2px dashed #DDD;">
+        <div class="work-thumb" style="background:#F0F0F0;font-size:36px;">＋</div>
+        <div class="work-info">
+          <div class="work-title" style="color:#999;">他多数の実績あり</div>
+          <div class="work-desc" style="color:#BBB;">LP・コーポレート・採用・リデザインなど、業種・用途を問わず対応実績があります。</div>
+          <div class="work-url">ポートフォリオで確認する →</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- AI WORKFLOW -->
+<section class="concept-section">
+  <div class="container">
+    <div class="sec-label">Workflow</div>
+    <h2 class="sec-title">制作スタイルと対応範囲</h2>
+    <p class="sec-desc">AIを活用しながら、構成・デザイン・文章の見せ方まで含めて実運用を意識した形で制作します。</p>
+    <div class="concept-grid">
+      <ul class="flow-list">
+        <li class="flow-item">
+          <div class="flow-num">1</div>
+          <div>
+            <div class="flow-title">依頼内容の整理・構成設計</div>
+            <div class="flow-body">「何を伝えたいか」「誰に届けるか」を整理し、FV・本文・CTAの流れを設計します。単にAIに投げるのではなく、構成から考えます。</div>
+            <span class="flow-badge">Claude Code で構成案作成</span>
+          </div>
+        </li>
+        <li class="flow-item">
+          <div class="flow-num">2</div>
+          <div>
+            <div class="flow-title">デザイン・コーディング</div>
+            <div class="flow-body">余白・フォント・配色・スマホ表示にこだわったHTML/CSSを生成。「安っぽく見えない」シンプルで洗練されたデザインを意識します。</div>
+            <span class="flow-badge">HTML / CSS / WordPress</span>
+          </div>
+        </li>
+        <li class="flow-item">
+          <div class="flow-num">3</div>
+          <div>
+            <div class="flow-title">文章の見せ方・導線整理</div>
+            <div class="flow-body">ChatGPTでコピーのトーンを調整し、問い合わせや購入につながる自然な導線を整えます。</div>
+            <span class="flow-badge">ChatGPT でコピー調整</span>
+          </div>
+        </li>
+        <li class="flow-item">
+          <div class="flow-num">4</div>
+          <div>
+            <div class="flow-title">納品・修正対応</div>
+            <div class="flow-body">内容により3〜7日程度で納品。修正もスピーディに対応します。継続的なパートナーとして長くお付き合いできれば幸いです。</div>
+            <span class="flow-badge">3〜7日 / 継続対応可</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="ai-card">
+        <div class="ai-card-label">✦ AI TOOLS IN USE</div>
+        <div class="ai-card-title">AIを武器に、<br>速く・高品質に。</div>
+        <ul class="ai-tool-list">
+          <li class="ai-tool-item">
+            <div class="ai-tool-dot"></div>
+            <div><span class="ai-tool-name">Claude Code</span> — 構成設計・HTML/CSS生成・全体制作</div>
+          </li>
+          <li class="ai-tool-item">
+            <div class="ai-tool-dot"></div>
+            <div><span class="ai-tool-name">ChatGPT</span> — コピーライティング・トーン調整</div>
+          </li>
+          <li class="ai-tool-item">
+            <div class="ai-tool-dot"></div>
+            <div><span class="ai-tool-name">HTML / CSS / JS</span> — 直接コーディング・カスタマイズ</div>
+          </li>
+          <li class="ai-tool-item">
+            <div class="ai-tool-dot"></div>
+            <div><span class="ai-tool-name">WordPress</span> — CMS構築・テーマカスタマイズ</div>
+          </li>
+          <li class="ai-tool-item">
+            <div class="ai-tool-dot"></div>
+            <div><span class="ai-tool-name">GitHub Pages / Vercel</span> — 高速納品・ホスティング</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTIMATE -->
+<section class="estimate-section">
+  <div class="container">
+    <div class="sec-label">Scope & Price</div>
+    <h2 class="sec-title">対応範囲と単価目安</h2>
+    <p class="sec-desc">案件ごとに内容・ページ数・クオリティに応じてご相談します。</p>
+    <div class="estimate-grid">
+      <div>
+        <div style="font-size:12px;letter-spacing:0.15em;color:var(--text-light);margin-bottom:20px;">対応できる制作</div>
+        <ul class="scope-list">
+          <li class="scope-item">LP制作（1ページ完結型）</li>
+          <li class="scope-item">HP制作（複数ページ構成）</li>
+          <li class="scope-item">サービス紹介ページ制作</li>
+          <li class="scope-item">既存ページの改善・リデザイン</li>
+          <li class="scope-item">簡易Webページ制作</li>
+          <li class="scope-item">WordPress構築・カスタマイズ</li>
+          <li class="scope-item">スマホ対応・レスポンシブ修正</li>
+          <li class="scope-item">文章・コピーライティング含む対応</li>
+        </ul>
+        <div style="margin-top:24px;background:#F5F5F3;border:1px solid #E8E8E8;border-radius:8px;padding:20px;">
+          <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:8px;">継続パートナーとして</div>
+          <div style="font-size:13px;color:var(--text-mid);line-height:2.2;">単発ではなく、長期的に制作パートナーとしてご一緒できればと思っています。案件ごとの積み上げで、よりスピーディ・高品質な制作が可能になります。</div>
+        </div>
+      </div>
+      <div>
+        <div class="price-table-wrap">
+          <div class="price-table-header">
+            <div class="price-table-header-label">単価目安（税込）</div>
+            <div class="price-table-header-range">案件ごとにご相談</div>
+          </div>
+          <div class="price-table-body">
+            <div class="price-table-row"><div class="price-table-label">シンプルLP（1ページ）</div><div class="price-table-val">1〜2万円〜</div></div>
+            <div class="price-table-row"><div class="price-table-label">LP（作り込みあり）</div><div class="price-table-val">2〜3万円〜</div></div>
+            <div class="price-table-row"><div class="price-table-label">HP（複数ページ）</div><div class="price-table-val">3万円〜</div></div>
+            <div class="price-table-row"><div class="price-table-label">リデザイン・改善</div><div class="price-table-val">1万円〜</div></div>
+            <div class="price-table-row"><div class="price-table-label">制作目安日数</div><div class="price-table-val">3〜7日程度</div></div>
+            <div class="price-table-row"><div class="price-table-label">使用ツール</div><div class="price-table-val">Claude Code / HTML / WP</div></div>
+          </div>
+        </div>
+        <div class="price-note">※ 内容・ページ数・クオリティに応じて調整します<br>※ 継続依頼の場合はご相談の上フレキシブルに対応します</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-label">Contact Kairos</div>
+  <h2 class="cta-title">
+    継続的な制作パートナーとして、<br>
+    長くご一緒できれば幸いです。
+  </h2>
+  <p class="cta-desc">スピード・デザインセンス・AI活用力を武器に、依頼いただいた案件に全力で取り組みます。まずはお気軽にご相談ください。</p>
+  <div class="cta-btns">
+    <a href="https://kairos-epsilon.github.io/kairos-portfolio/" target="_blank" class="btn-white">実績をもっと見る</a>
+    <a href="https://writeful.academy/" target="_blank" class="btn-outline">HP実績を見る</a>
+  </div>
+</section>
+
+<footer>
+  <p>Kairos ／ Webディレクター：渋谷俊久<br>この提案書はKWORKS237様専用のポートフォリオ提案書です</p>
+</footer>
+
+</body>
+</html>
